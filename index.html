@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Personal portfolio showcasing projects, technical skills, education and achievements.">
+<title>Praveen Xavier | Portfolio</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#17223a;--text:#edf2ff;--muted:#a8b3ca;--accent:#65d6c4;--accent2:#8ea7ff;--line:rgba(255,255,255,.11);--shadow:0 18px 55px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:radial-gradient(circle at 80% 0%,#1a3150 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:.4px}.brand span{color:var(--accent)}.navlinks{display:flex;gap:22px;font-size:.9rem;color:var(--muted)}.navlinks a:hover{color:var(--accent)}.menu{display:none;background:none;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 11px}
+.hero{min-height:620px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:45px;padding:85px 0 70px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2.7rem,7vw,5.1rem);line-height:1.05;margin:14px 0}.hero h1 span{color:var(--accent)}.hero h2{font-size:clamp(1.1rem,2.5vw,1.55rem);font-weight:500;color:var(--muted);margin:0 0 18px}.intro{max-width:650px;color:var(--muted);font-size:1.05rem}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.btn{padding:12px 19px;border-radius:10px;font-weight:700;border:1px solid var(--line);transition:.2s}.btn.primary{background:var(--accent);color:#07131c;border-color:var(--accent)}.btn:hover{transform:translateY(-3px)}.portrait{width:min(300px,70vw);aspect-ratio:1;border-radius:50%;margin:auto;display:grid;place-items:center;background:linear-gradient(145deg,var(--accent),var(--accent2));padding:5px;box-shadow:0 0 0 14px rgba(101,214,196,.07),0 20px 70px rgba(101,214,196,.15)}.portrait-inner{width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#202e49,#10182a);display:grid;place-items:center;text-align:center;color:var(--muted);padding:25px}.portrait-inner strong{display:block;color:var(--text);font-size:1.15rem}.portrait-inner small{font-size:.82rem}
+section{padding:78px 0;border-top:1px solid var(--line)}.section-head{margin-bottom:30px}.section-head .eyebrow{margin:0 0 7px}.section-head h2{font-size:2rem;margin:0}.section-head h2 span{color:var(--accent)}.about-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:22px}.card{background:linear-gradient(145deg,rgba(23,34,58,.92),rgba(18,26,46,.92));border:1px solid var(--line);border-radius:17px;padding:25px;box-shadow:var(--shadow)}.card p{color:var(--muted);margin-top:0}.facts{display:grid;gap:12px}.fact{padding:13px 15px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line)}.fact b{display:block;color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:1px}.fact span{font-weight:600}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.skill{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.skill b{display:block}.skill small{color:var(--muted)}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project{position:relative;overflow:hidden}.project-num{color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:1px}.project h3{margin:8px 0}.project p{color:var(--muted)}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.tag{font-size:.78rem;color:#c8d5e9;background:rgba(101,214,196,.09);border:1px solid rgba(101,214,196,.18);border-radius:30px;padding:5px 10px}
+.timeline{display:grid;gap:15px}.timeline-item{border-left:2px solid var(--accent);padding:2px 0 2px 20px}.timeline-item h3{margin:0 0 4px}.timeline-item p{color:var(--muted);margin:0}
+.education{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.edu-year{color:var(--accent);font-size:.82rem;font-weight:700}
+.achievement-note{color:var(--muted);border:1px dashed var(--line);border-radius:14px;padding:22px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.contact-links{display:flex;flex-wrap:wrap;gap:10px}.contact-links a{padding:10px 14px;border:1px solid var(--line);border-radius:10px;color:var(--accent)}footer{padding:25px 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(18px);transition:.65s}.reveal.show{opacity:1;transform:none}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding-top:65px}.intro{margin:auto}.actions{justify-content:center}.portrait{grid-row:1;width:210px}.about-grid,.contact-grid{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#10182a;padding:18px 25px;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}}
+@media(max-width:560px){.project-grid,.education{grid-template-columns:1fr}.wrap{width:min(100% - 28px,1100px)}section{padding:58px 0}.hero{min-height:auto}.skill-grid{gap:9px}.skill{padding:13px}}
+
+.portrait {
+    width: min(300px, 70vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    margin: auto;
+    padding: 5px;
+    overflow: hidden;
+    background: linear-gradient(145deg, var(--accent), var(--accent2));
+}
+
+.portrait img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+    object-position: center;
+}
+
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="#home">PORTFOLIO<span>.</span></a>
+<button class="menu" id="menuBtn" aria-label="Toggle navigation">Menu</button>
+<div class="navlinks" id="navlinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></div>
+</nav></div></header>
+<main>
+<div class="wrap">
+<section class="hero" id="home" style="border:0">
+<div><p class="eyebrow">Hello, welcome to my portfolio</p><h1><span>Praveen Xavier R</span></h1><h2>MBA Student Specilized in Business Analytics & operations</h2>
+<p class="intro">I enjoy solving practical problems through programming, data analysis, cloud technologies and machine learning. I’m continuously learning and building projects that connect technology with real-world applications.</p>
+<div class="actions"><a class="btn primary" href="#projects">Explore Projects ↗</a><a class="btn" href="#contact">Get in Touch</a></div></div>
+
+<div class="portrait">
+    <img src="pic_01.jpg" alt="My Profile Photo">
+</div>
+
+
+<section id="about" class="reveal"><div class="section-head"><p class="eyebrow">A little about me</p><h2>About <span>Me</span></h2></div>
+<div class="about-grid"><div class="card"><p>I am an aspiring technology professional with an academic background in Information Technology and a current MBA (General) programme at Lovely Professional University. My interests include Python development, databases, machine learning, computer vision and cloud computing.</p><p>I like understanding how systems work, breaking complex tasks into manageable steps, and developing practical solutions. I’m looking for opportunities to apply my technical knowledge, strengthen my problem-solving skills and contribute to meaningful projects.</p></div>
+<div class="facts"><div class="fact"><b>Current programme</b><span>MBA (General)</span></div><div class="fact"><b>University</b><span>Lovely Professional University</span></div><div class="fact"><b>Undergraduate degree</b><span>B.Tech – Information Technology</span></div></div></div></section>
+
+<section id="skills" class="reveal"><div class="section-head"><p class="eyebrow">Tools &amp; technologies</p><h2>Technical <span>Skills</span></h2></div>
+<div class="skill-grid">
+<div class="skill"><b>Python</b><small>Programming &amp; scripting</small></div><div class="skill"><b>SQL / MySQL</b><small>Queries &amp; databases</small></div><div class="skill"><b>Pandas &amp; NumPy</b><small>Data processing</small></div><div class="skill"><b>OpenCV</b><small>Computer vision</small></div><div class="skill"><b>Machine Learning</b><small>Model concepts &amp; workflows</small></div><div class="skill"><b>TensorFlow / YOLO</b><small>Object detection exposure</small></div><div class="skill"><b>AWS</b><small>EC2, VPC, RDS, ALB</small></div><div class="skill"><b>Flask</b><small>Python web applications</small></div><div class="skill"><b>Linux</b><small>Command line &amp; administration</small></div><div class="skill"><b>HTML &amp; CSS</b><small>Web fundamentals</small></div><div class="skill"><b>Git &amp; GitHub</b><small>Version control</small></div><div class="skill"><b>Networking</b><small>Core networking concepts</small></div>
+</div></section>
+
+<section id="projects" class="reveal"><div class="section-head"><p class="eyebrow">Selected work</p><h2>Featured <span>Projects</span></h2></div>
+<div class="project-grid">
+
+<article class="card project"><span class="project-num">PROJECT 01</span><h3>Brand Sell</h3><p>Developed Denimined, an entrepreneurial brand focused on creating stylish, reusable bags made from denim fabric. The project involved developing an original brand identity, conceptualizing the product, exploring sustainable fashion, and positioning the product for the target market. It focused on transforming denim material into functional, fashionable and eco-conscious accessories while exploring branding, product development, marketing and business opportunities.</p><div class="tags"><span class="tag">Entrepreneurship</span><span class="tag">Brand Development</span><span class="tag">Product Innovation</span><span class="tag">Marketing Strategy</span></div></article>    
+<article class="card project"><span class="project-num">PROJECT 02</span><h3>Driver Drowsiness Detection</h3><p>A computer-vision concept that monitors facial and eye cues to identify signs of driver drowsiness, such as prolonged eye closure and yawning, and can trigger an alert to improve driver awareness.</p><div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Machine Learning</span><span class="tag">Face &amp; Eye Detection</span></div></article>
+<article class="card project"><span class="project-num">PROJECT 02</span><h3>AWS Three-Tier Architecture</h3><p>Designed and tested a web application architecture using a custom VPC, public and private subnets across Availability Zones, EC2, RDS MySQL, an Application Load Balancer, Route 53 and SSL through ACM.</p><div class="tags"><span class="tag">AWS</span><span class="tag">EC2</span><span class="tag">VPC</span><span class="tag">RDS MySQL</span><span class="tag">ALB</span></div></article>
+<article class="card project"><span class="project-num">PROJECT 03</span><h3>Computer-Vision Object Detection</h3><p>Explored object detection workflows for identifying people, helmets and component defects using image-processing and deep-learning approaches, including dataset annotation and model evaluation concepts.</p><div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">TensorFlow</span><span class="tag">YOLO</span></div></article>
+
+</div></section>
+
+
+<section id="experience" class="reveal">
+    <div class="section-head">
+      <p class="eyebrow">Professional Journey</p>
+      <h2>Internship &amp; <span>Experience</span></h2>
+    </div>
+  
+    <div class="card">
+      <div class="timeline">
+        <div class="timeline-item">
+  
+          <span class="edu-year">
+            February 2024 – May 2024
+          </span>
+  
+          <h3>Python Development Intern</h3>
+  
+          <h4>LG Balakrishnan &amp; Bros. Ltd.</h4>
+  
+          <p>
+            Completed a training and internship programme
+            focused on Python development, data processing,
+            automation and performance optimization.
+          </p>
+  
+          <h4>Key Responsibilities &amp; Contributions</h4>
+  
+          <ul>
+            <li>
+              Developed and maintained Python scripts to
+              automate data processing tasks, improving
+              efficiency by 30%.
+            </li>
+  
+            <li>
+              Utilized Pandas and NumPy for data manipulation
+              and analysis, contributing to data-driven
+              decision-making.
+            </li>
+  
+            <li>
+              Assisted in debugging and optimizing existing
+              code, reducing runtime and enhancing
+              application performance.
+            </li>
+  
+            <li>
+              Participated in code reviews and provided
+              constructive feedback to peers, fostering
+              collaborative development.
+            </li>
+  
+            <li>
+              Documented code and created user manuals
+              for software tools, ensuring ease of use
+              and maintenance.
+            </li>
+          </ul>
+  
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Data Processing</span>
+            <span class="tag">Automation</span>
+            <span class="tag">Debugging</span>
+            <span class="tag">Code Optimization</span>
+          </div>
+  
+        </div>
+      </div>
+    </div>
+  </section>
+  
+<section id="education" class="reveal"><div class="section-head"><p class="eyebrow">Academic background</p><h2>My <span>Education</span></h2></div>
+<div class="education"><div class="card"><span class="edu-year">Current</span><h3>MBA – General</h3><p>Lovely Professional University (LPU)</p></div><div class="card"><span class="edu-year">Undergraduate</span><h3>Bachelor of Technology (B.Tech)</h3><p>Specialization: Information Technology</p><p>Ramakrishna Engineering College, Coimbatore, Tamil Nadu From 2020-2024.</p></div></div></section>
+
+
+<section id="achievements" class="reveal">
+    <div class="section-head">
+      <p class="eyebrow">Learning &amp; Development</p>
+      <h2>Certifications &amp; <span>Achievements</span></h2>
+    </div>
+  
+    <div class="project-grid">
+  
+      <div class="card project">
+        <span class="project-num">CERTIFICATION 01</span>
+        <h3>Business English Certificate (BEC)</h3>
+        <p>
+          Successfully completed the BEC Preliminary
+          examination, demonstrating foundational
+          business English communication skills.
+        </p>
+        <div class="tags">
+          <span class="tag">Business English</span>
+          <span class="tag">Communication</span>
+        </div>
+      </div>
+  
+      <div class="card project">
+        <span class="project-num">CERTIFICATION 02</span>
+        <h3>Essentials of Cloud Computing</h3>
+        <p>
+          Gained foundational knowledge of cloud computing
+          concepts, cloud infrastructure, services and
+          deployment models.
+        </p>
+        <div class="tags">
+          <span class="tag">Cloud Computing</span>
+          <span class="tag">Cloud Technology</span>
+        </div>
+      </div>
+  
+      <div class="card project">
+        <span class="project-num">CERTIFICATION 03</span>
+        <h3>Introduction to Cyber Security</h3>
+        <p>
+          Learned the fundamentals of cybersecurity,
+          common security threats, digital protection
+          and basic security practices.
+        </p>
+        <div class="tags">
+          <span class="tag">Cyber Security</span>
+          <span class="tag">Information Security</span>
+        </div>
+      </div>
+  
+      <div class="card project">
+        <span class="project-num">CERTIFICATION 04</span>
+        <h3>Data-Driven Decision-Making for the Real World</h3>
+        <p>
+          Developed an understanding of using data,
+          analytical thinking and evidence-based insights
+          to support real-world business decisions.
+        </p>
+        <div class="tags">
+          <span class="tag">Data Analytics</span>
+          <span class="tag">Decision-Making</span>
+          <span class="tag">Business Analytics</span>
+        </div>
+      </div>
+  
+    </div>
+  </section>
+  
+
+<section id="contact" class="reveal"><div class="section-head"><p class="eyebrow">Let’s connect</p><h2>Contact <span>Me</span></h2></div>
+<div class="contact-grid"><div class="card"><h3>Open to opportunities</h3><p>Interested in connecting about entry-level opportunities, internships, projects and learning collaborations.</p></div><div class="card"><h3>Find me online</h3><div class="contact-links"><a href="mailto:rpxavier66@gmail.com">Email</a><a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/yourusername/" target="_blank" rel="noopener">LinkedIn</a></div><p style="margin:15px 0 0"></p></div></div></section>
+</div></main>
+<footer>© <span id="year"></span> Praveen Xavier </footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const menuBtn=document.getElementById('menuBtn'),links=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
